@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Employee Management System</title>
+    
+    <style>
+        
+    </style>
+</head>
+<body>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Form submission handler
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+            const successMessage = document.getElementById('successMessage');
+            const buttonText = document.getElementById('buttonText');
+            const button = document.querySelector('.login-button');
+
+            // Hide both messages
+            errorMessage.classList.add('d-none');
+            successMessage.classList.add('d-none');
+
+            // Validate inputs
+            if (!email || !password) {
+                errorMessage.classList.remove('d-none');
+                document.getElementById('errorText').textContent = 'Please fill in all fields.';
+                return;
+            }
+
+            if (email.length < 5) {
+                errorMessage.classList.remove('d-none');
+                document.getElementById('errorText').textContent = 'Please enter a valid email address.';
+                return;
+            }
+
+            if (password.length < 6) {
+                errorMessage.classList.remove('d-none');
+                document.getElementById('errorText').textContent = 'Password must be at least 6 characters.';
+                return;
+            }
+
+            // Show loading state
+            button.disabled = true;
+            buttonText.innerHTML = '<span class="loading"></span>Signing in...';
+
+            // Simulate API call
+            setTimeout(() => {
+                // Show success message
+                successMessage.classList.remove('d-none');
+                
+                // Reset button after 2 seconds
+                setTimeout(() => {
+                    button.disabled = false;
+                    buttonText.textContent = 'Sign In';
+                    document.getElementById('loginForm').reset();
+                }, 2000);
+            }, 1500);
+        });
+
+        // Clear error on input
+        document.getElementById('email').addEventListener('input', function() {
+            document.getElementById('errorMessage').classList.add('d-none');
+        });
+
+        document.getElementById('password').addEventListener('input', function() {
+            document.getElementById('errorMessage').classList.add('d-none');
+        });
+    </script>
+</body>
+</html>

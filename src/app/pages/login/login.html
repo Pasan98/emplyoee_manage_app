@@ -1,0 +1,63 @@
+<div class="parent">
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-header">
+        <h1>Welcome Back</h1>
+        <p>Employee Management System</p>
+      </div>
+
+      <form id="loginForm">
+        <!-- Error Message -->
+        <!-- <div class="alert alert-danger d-none" id="errorMessage" role="alert">
+          <strong>Error!</strong> <span id="errorText"></span>
+        </div> -->
+
+        <!-- Success Message -->
+        <!-- <div class="alert alert-success d-none" id="successMessage" role="alert">
+          <strong>Success!</strong> Login successful. Redirecting...
+        </div> -->
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="loginobj.email"
+            class="form-control"
+            id="email"
+            placeholder="Enter your email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Contact Number</label>
+          <input
+            type="password"
+            name="contactNo"
+            [(ngModel)]="loginobj.contactNo"
+            class="form-control"
+            id="password"
+            placeholder="Enter your password"
+            required
+          />
+        </div>
+
+        <div class="form-check">
+          <input type="checkbox" class="form-check-input" id="rememberMe" />
+          <label class="form-check-label" for="rememberMe"> Remember me </label>
+        </div>
+
+        <button type="button" (click)="onLogin()" class="login-button" >
+          <span id="buttonText">Sign In</span>
+        </button>
+      </form>
+
+      <div class="forgot-password">
+        <a href="#forgot">Forgot Password?</a>
+      </div>
+
+      <div class="signup-section">Don't have an account? <a href="#signup">Sign up here</a></div>
+    </div>
+  </div>
+</div>
